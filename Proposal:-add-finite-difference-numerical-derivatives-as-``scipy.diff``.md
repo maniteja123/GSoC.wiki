@@ -56,16 +56,16 @@ we feel that moving those and adding extra ones to ``scipy.diff`` would benefit 
 
 ###Notation
 
-For a function ![equation](http://www.sciweavers.org/tex2img.php?eq=%20y%20%3D%20f%28x%29&bc=White&fc=Black&im=jpg &fs=12&ff=arev&edit=0) the [derivative](http://en.wikipedia.org/wiki/Derivative) is defined as ![equation](http://www.sciweavers.org/tex2img.php?eq=f%27%28x%29%20%3D%20%5Cfrac%7Bdy%7D%7Bdx%7D%28x%29%20%3D%20%5Clim_ %7Bh%5Cto%200%7D%20%5Cfrac%7Bf%28x%20%2B%20h%29%20-%20f%28x%29%7D%7Bh%7D.&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+For a function ![equation](http://i.imgur.com/fObhHT2.png) the [derivative](http://en.wikipedia.org/wiki/Derivative) is defined as ![equation](http://i.imgur.com/vm4DiSA.png)
 
-For multi-variate functions ![equation](http://www.sciweavers.org/tex2img.php?eq=%20y%20%3D%20f%28x_%7B1%7D%2C%20... %2C%20x_%7Bn%7D%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0) we denote the [partial derivatives](http://en.wikipedia.org/wiki/Partial_derivative) as ![equation](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7B%5Cpartial%20f%7D%7B %5Cpartial%20x_%7Bn%7D%7D%20&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+For multi-variate functions ![equation](http://i.imgur.com/1t6onPj.png) we denote the [partial derivatives](http://en.wikipedia.org/wiki/Partial_derivative) as ![equation](http://i.imgur.com/eCWd58V.png)
 
-For higher-order derivatives we use the notation ![equation](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7B%5Cpartial%5Enf%7D%7B%5Cpartial%20x%5En_ %7D%20&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0) for
+For higher-order derivatives we use the notation ![equation](http://i.imgur.com/4xwkPos.png) for
 [univariate functions](http://en.wikipedia.org/wiki/Derivative#Higher_derivatives)
 
-and ![equation](http://www.sciweavers.org/tex2img.php?eq=%20%5Cfrac%7B%5Cpartial%5Enf%7D%7B%5Cpartial%20%28x_%7B1%7D%2C.....%2Cx%7Bn%7D%29%7D%20&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0) for [multivariate functions](http://en.wikipedia.org/wiki/Partial_derivative#Higher_order_partial_derivatives)
+and ![equation](http://i.imgur.com/FYiHID6.png) for [multivariate functions](http://en.wikipedia.org/wiki/Partial_derivative#Higher_order_partial_derivatives)
 
-``Note``: we do **not** plan to directly support [multi-valued functions](http://en.wikipedia.org/wiki/Multivariable_calculus) ![equation](http://www.sciweavers.org/tex2img.php?eq=f%20%3A%20R_n%20%20%5Crightarrow%20R_m&bc=White&fc=Black &im=jpg&fs=12&ff=arev&edit=0) in the ``scipy.diff`` API. Users that want to compute derivatives of such functions can loop over and process one single-valued component function ![equation](http://www.sciweavers.org/tex2img.php?eq=f_%7Bi%7D%3A%20R%5En%20%20%5Crightarrow%20%20R%20%5Cforall %20%20i%20%20%20%5Cepsilon%20%201%20%5Cvdots%20m&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0) at a time.
+``Note``: we do **not** plan to directly support [multi-valued functions](http://en.wikipedia.org/wiki/Multivariable_calculus) ![equation](http://i.imgur.com/hOXhpab.png) in the ``scipy.diff`` API. Users that want to compute derivatives of such functions can loop over and process one single-valued component function ![equation](http://i.imgur.com/tffmULg.png) at a time.
 
 ###Methods
 
@@ -80,9 +80,9 @@ Here we'd like to mention and briefly discuss these:
 
 ####Symbolic differentiation
 
-If your function is given by an analytic formula ![equation](http://www.sciweavers.org/tex2img.php?eq=f%28x%29%20%3D%202x %5E3&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
-it is usually possible to compute the formula for the derivatives ![equation](http://www.sciweavers.org/tex2img.php?eq=f%27%28x%29%3D6x%5E2&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
-and ![equation](http://www.sciweavers.org/tex2img.php?eq=f%27%27%28x%29%20%3D%2012x&bc=White&fc=Black&im=jpg &fs=12&ff=arev&edit=0)
+If your function is given by an analytic formula ![equation](http://i.imgur.com/cWifAAV.png)
+it is usually possible to compute the formula for the derivatives ![equation](http://i.imgur.com/5bM2AeQ.png)
+and ![equation](http://i.imgur.com/fOMqwEc.png)
 
 Implementing these derivatives as separate functions results in very fast and precise
 derivative computations and using them as part of your application.(e.g.
@@ -128,11 +128,11 @@ However the finite difference method is very imprecise because of
 [round-off error](http://en.wikipedia.org/wiki/Round-off_error) for small step sizes ``h``
 as explained and illustrated [here](http://en.wikipedia.org/wiki/Numerical_differentiation#Practical_considerations_using_floating_point_arithmetic)
 
-A variety of adaptive methods that systematically vary the step size ``h`` or extrapolate to ![equation](http://www.sciweavers.org/tex2img.php?eq=h%20%20%5Crightarrow%20%200&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0) have been developed, increasing the precision of the derivative estimate at the cost of more function evaluations.
+A variety of adaptive methods that systematically vary the step size ``h`` or extrapolate to ![equation](http://i.imgur.com/o8lOi89.png) have been developed, increasing the precision of the derivative estimate at the cost of more function evaluations.
 
 Another approach is to use the [complex step derivative approximation] (http://mdolab.engin.umich.edu/sites/default/files/Martins2003CSD.pdf) if the function is analytic and supports complex value inputs.
 
-![equation](http://www.sciweavers.org/tex2img.php?eq=f%27%28x%29%3D%20Im%28%5Cfrac%7Bx%2Bih%7D%7Bh%7D%29&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+![equation](http://i.imgur.com/DUsKsaN.png)
 
 The challenge is to identify the handful of methods that provide best stability and accuracy for a given cost
 (number of function evaluations), giving users suitable tools for all applications.
@@ -251,7 +251,7 @@ This sub-section will be removed soon.
 
 * DERIVEST, John, R. Errico [link](https://github.com/pbrod/numdifftools/blob/master/docs/DERIVEST.pdf)
 
-* The Complex-Step Derivative Approximation, JOAQUIM R. R. A. MARTINS [link](University of Toronto Institute fo(http://mdolab.engin.umich.edu/sites/default/files/Martins2003CSD.pdf)
+* The Complex-Step Derivative Approximation, JOAQUIM R. R. A. MARTINS [link](http://mdolab.engin.umich.edu/sites/default/files/Martins2003CSD.pdf)
 
 * Statistical Applications of the Complex-step Method of Numerical Differentiation, M. S. RIDOUT [link](https://www.kent.ac.uk/smsas/personal/msr/webfiles/complexstep/deriv2.pdf)
 
