@@ -30,68 +30,53 @@
  
  **LinkedIn** : https://www.linkedin.com/in/modestymaniteja
 
-#Personal Biography
+##Personal Biography
 
+###Education
 I am Maniteja, a third year computer science undergraduate currently in third year. The relevant coursework that I have done are linear algebra, probability and statistics, differential equations, computer graphics, machine learning, information retrieval and data mining. I have basic knowledge in image and signal processing.
+
+###Experience
+####completed Projects
+1. RESTful API for Django in Python
+Created an API in Python for implementing Information Security Management Registration. Based on Python Django framework, RESTful API, PostgreSQL backend database and Apache servers
+Repository link: https://github.com/maniteja123/isms
+
+2. SystemC modelling of Microprocessor
+Emulating the performance of microprocessor in the system level modelling using SystemC, a C++ library. Helps to easily design, simulate and verify the working using Register Transfer Language (RTL)
+Repository link: https://github.com/maniteja123/SystemC
+
+####Ongoing projects
+3. Classification of open source contributors based on their profiles
+Using the contributions from GitHub, user reputation from Stack Overflow, academic background from LinkedIn to create a profile of developers to allow people, typically recruiters from companies or some open-source projects, to search for a developer with a specific set of skills
+Repository link: https://github.com/maniteja123/PyGOS
+
+4. Entropy as factor in Bug Prediction Problem
+Determine how good the parameter of choosing entropy is as a characteristic for bug detection based on
+precision and recall values. Naïve Bayes can be used to predict the validity of bug and regression models to
+predict number of bugs.
+Repository link: https://github.com/maniteja123/Bug-Detection
+
+####Informal projects
+5. A study on parsing and tagging in Natural Language Processing
+Context free grammar, parsing problem, tagging problem and implementing Log-linear models in Python.
+
+6. Implementation of text retrieval models
+Design and implementation of text-based information retrieval systems using Boolean, Vector space and
+probabilistic retrieval models in python.
+
+####Contributions submitted to the sub-org
+
+#####Scipy
+[PRs](https://github.com/scipy/scipy/pulls?q=is%3Apr+author%3Amaniteja123+is%3Aclosed)
+
+#####Numpy
+[PRs](https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Amaniteja123+is%3Aclosed)
+[Issues](https://github.com/numpy/numpy/issues/created_by/maniteja123)
 
 ##Project Proposal
  
-**Proposal Title** : Scipy : Implement numerical differentiation package in Scipy
+Please have a look at it [here]()
 
-**Proposal Abstract** : 
+##Project Timeline
 
-Numerical derivative calculation methods are a set of core scientific numerical tools that are currently missing in SciPy. There has been discussion in [issue 2035](https://github.com/scipy/scipy/issues/2035) about the need for methods to be able to compute derivaives in Scipy. It would be a real privilege if I could work on this.
-
-According to the comments made in them, as far as I can understand, I see that there are some ways to do derivatives on the computer with varying  generality and accuracy ([comment](https://github.com/scipy/scipy/issues/2035#issuecomment-23628615)) :
-
-1.  1st order derivatives of special functions
-2.  derivatives of univariate functions
-3.  symbolic differentiation
-4.  numerical derivatives - finite differences
-5.  automatic or algorithmic differentiation
-
-###Special functions
-The first option is already done in functions like jv and jvp in scipy.special. 
-
-###Symbolic Differentiation
-I think everyone agreed that symbolic derivatives is out of scope of scipy. 
-
-###Derivatives of univariates
-I would like to know more about the univariate functions.
-
-###Numeric Differentiation
-Statsmodels and Numdifftools vary in aspects of speed and accuracy, in terms of approaches followed as mentioned in [comment](https://github.com/scipy/scipy/pull/2835#issuecomment-52372036)
-
-####Statsmodels
-
-Statistical applications of the complex-step method of numerical differentiation, Ridout, M.S.
-
-Statsmodels used complex step derivatives, which are for first order derivatives and have only truncation error, no roundoff error since there is no subtraction.
-
-Also the complex-step method is only for first order derivatives and needs that function is analytic, so that Cauchy-Riemann equations are valid. So, is it possible to differentiate any function with this ?
-
-As much as my understanding from the discussions goes, the statsmodels implementation uses elegant broadcasting. 
-
-####Numdifftools
-
-The pdf attached in the github repository DERIVEST.pdf, also Richardson Extrapolation
-
-Numdifftools uses adaptive step-size to calculate finite differences, but will suffer from dilemma to choose small step-size to reduce truncation error but at the same time avoid subtractive cancellation at too small values.
-
-
-####API implementation
-
-Issue of whether to use classes as in numdifftools or functions as in statsmodels came to the fore. 
-
-Though I am not an expert in it, I would love to hear some suggestions on it.
-
-###Algorithmic differentiation
-Though at this point AD seems ahead of time, it is powerful in forward and reverse methods, moreover complex-step is somewhat similar to it. 
-
-The packages ad and algopy use AD. Also, there were concerns with interfacing these methods with C/ Fortran functions. 
-
-It needs to checked regarding pros and cons of implementing these methods in scipy.
-
-##Project Timeline:
-
-**TODO**
+TODO
