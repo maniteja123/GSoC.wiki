@@ -150,8 +150,7 @@ http://apps.nrbook.com/c/index.html
 #### GNU Scientific Library
 
 * https://www.gnu.org/software/gsl/manual/html_node/Numerical-Differentiation.html
-* https://www.gnu.org/software/gsl/manual/html_node/Numerical-Differentiation-functions.html#Numerical-
-Differentiation-functions
+* https://www.gnu.org/software/gsl/manual/html_node/Numerical-Differentiation-functions.html#Numerical-Differentiation-functions
 * https://github.com/ampl/gsl/blob/master/deriv/deriv.c
 * https://root.cern.ch/drupal/content/function-derivation
 
