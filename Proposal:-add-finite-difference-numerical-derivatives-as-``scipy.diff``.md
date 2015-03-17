@@ -186,7 +186,7 @@ Examples:
 http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.integrate.quad.html
 http://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html
 
-TBD: functions that return results dictionaries like ``scipy.optimize.minimize``.
+
 
 ###Proposed methods for ``scipy.diff``
 
@@ -195,7 +195,7 @@ Statsmodels and Numdifftools vary in aspects of speed and accuracy, in terms of 
 
 ####Adaptive step methods
 
-* Richardson extrapolation
+* Richardson extrapolation and Romberg terms
 * Tools to estimate optimal step size ``h``
 * What [numdifftools](https://github.com/statsmodels/statsmodels/blob/master/statsmodels/tools/numdiff.py) does
 * Numdifftools uses adaptive step-size to calculate finite differences, but will suffer from dilemma to choose small step-size to reduce truncation error but at the same time avoid subtractive cancellation at too small values.
@@ -229,6 +229,7 @@ This is a list of open questions that are being discussed.
 This sub-section will be removed soon.
 
 * Is the name ``scipy.diff`` the best choice, or would people prefer something else (e.g. ``scipy.derivative``)?
+  * It shouldn't be a problem later to take care of this
 
 * API: Handling broadcasting behavior along axes for input points  (R^n and array of points)?
 
@@ -236,15 +237,21 @@ This sub-section will be removed soon.
   * Complex step method?
 
 * API: Classes or Functions
+  * Functions as in scipy.optimize (minimize, root) is better, since it is coherent with API
 
 * API: Functions as input / output or x / y values?
+  * Functions as input is the first priority
 
 * API: Return results object with access to full info?
+  * There will be cases where you want to return more info than (derivative estimate, derivative error estimate), e.g. number of function calls or even the function samples or a status code.
+  * It’s easy to attach useful extra info to the results object, and the extra cost for simple use cases of having to type `.value` to get at the derivative estimate is acceptable.
 
 * In scope? Parallel evaluation of function values to make use of multi-core? If yes, how (multiprocessing)?
+  * Though useful, preferably out of scope for now until any other feedback is possible
 
 * Automatic differentiation (AD) experts: is it possible to add AD methods to ``scipy.diff``
   later with the current API? Is there a different API that would make it easier?
+  * still need feedback
 
 ###References
 
@@ -257,3 +264,5 @@ This sub-section will be removed soon.
 * Numerical Methods Using Matlab, John H. Mathews and Kurtis K. Fink [link](mathfaculty.fullerton.edu/mathews/n2003/differentiation/numericaldiffproof.pdf)
 
 * Using Complex Variables to Estimate Derivatives of Real Functions, William Squire and George Trapp [link](http://www.jstor.org/stable/2653003)
+
+* Richardson Extrapolation and Romberg Integration [link](http://www.eng.utah.edu/~cs6210/lecture24.pdf)
