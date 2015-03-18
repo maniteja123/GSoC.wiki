@@ -186,6 +186,42 @@ Examples:
 http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.integrate.quad.html
 http://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html
 
+#####approx_fprime
+    arguments:   f  : callable function
+
+                  x : ndarray values at which the derivative needs to be calculated
+
+                  method : str method to be used to approximate the derivative - 'central', 'forward', 'backward', 'complex', 'richardson'
+
+                  n : Integer from 1 to 4 (Default 1) defining derivative order.
+
+                  order : Integer from 1 to 4 (Default 2) defining order of basic method used. For 'central' methods, it must be from the set [2,4].
+
+                  args : tuple arguments for the function f
+
+                  kwargs : dict Keyword arguments for function `f`.
+
+                  epsabs : float or int optional Absolute error tolerance.
+
+                  epsrel : float or int, optional Relative error tolerance.
+
+                  disp : bool Set to True to print error messages.
+
+     return :  res : DiffResult
+
+     The differentiation result represented as a DiffResult object. Important attributes are:
+
+         x: ndarray solution array,
+
+              success : bool a flag indicating if the derivative was calculated successfully
+
+              message : str which describes the cause of the error, if occurred
+
+              nfev : int number of function evaluations
+
+              abserr_round  : float absolute value of the roundoff error, if applicable
+
+              abserr_truncate : float absolute value of the truncation error, if applicable
 
 
 ###Proposed methods for ``scipy.diff``
