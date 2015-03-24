@@ -3,7 +3,7 @@
 * Authors: Maniteja Nandana(student)
            Christoph Deil(mentor)
 * Date Created: 2015-03-09
-* Date Last Revised: 2015-03-10
+* Date Last Revised: 2015-03-24
 * Status: methods / API discussion
 
 This is very much work in progress (see open questions at the end).
@@ -204,7 +204,7 @@ The classes as in [nd_cstep.py](https://github.com/pbrod/numdifftools/blob/maste
        def __init__(f, h=None, method=’central’, full_output=False)
        def __call__(self, x, *args, **kwds)
 
-The classes in [core.py](https://github.com/pbrod/numdifftools/blob/master/numdifftools/core.py) have to be refactored into the following class structure, where the additional options like vectorization and convergence need to be removed to be made uniform with the rest of API structure.
+The classes in [core.py](https://github.com/pbrod/numdifftools/blob/master/numdifftools/core.py) have to be refactored into the following class structure, where the additional options like ``vectorizate=False`` to be removed to be made uniform with the rest of API structure.
 
      NDerivative():
        def __init__(f, n=1, h=None, method=’central’, full_output=False, **options)
@@ -222,7 +222,7 @@ arguments
 
      method : str method to be used to approximate the derivative - 'central', 'forward', 'backward', 'complex', 'richardson'
 
-     n : Integer from 1 to 4 (Default 1) defining derivative order.
+     n : Integer from 1 to 4 (Default 1) defining derivative order. Only 1 for complex method
 
      order : Integer from 1 to 4 (Default 2) defining order of basic method used. For 'central' methods, it must be from the set [2,4].
   
@@ -252,9 +252,9 @@ return
 
 ####TODO
 * whether the ``h=None`` default would mean best step-size found using by around ![equation](http://i.imgur.com/N9SK08f.png) where s depends on the method and derivative order or ``[StepGenerator](https://github.com/pbrod/numdifftools/blob/master/numdifftools/nd_cstep.py#L128)``, based on  epsilon algorithm by wynn.
-* Whether the *args and **kwds should be in ``__init__`` or ``__call__``, the preference by Perk was for it being in __call__ makes these object compatible with ``scipy.optimize.minimize(fun, x0, args=(), method=None, jac=None, hess=None,…..)`` where the args are passed both to the function and jac/hess if they are supplied.
-* Are the input arguments for the __init__ sufficient ?
-* What should we compute and return for full_output=True, are the present output terms in DiffResult sufficient ?
+* Whether the *args and **kwds should be in ``__init__`` or ``__call__``, the preference by Perk was for it being in ``__call__`` makes these object compatible with ``scipy.optimize.minimize(fun, x0, args=(), method=None, jac=None, hess=None,…..)`` where the args are passed both to the function and jac/hess if they are supplied.
+* Are the input arguments for the ``__init__`` sufficient ?
+* What should we compute and return for ``full_output=True``, are the present output terms in ``DiffResult`` sufficient ?
 * Make and organize a pool of univariate scalar functions with known derivatives up to 4 which can be used for testing/performance purposes.
  * https://github.com/b45ch1/algopy/blob/master/algopy/nthderiv/nthderiv.py
  * https://github.com/b45ch1/algopy/blob/master/algopy/tests/test_nthderiv.py
@@ -336,6 +336,7 @@ This sub-section will be removed soon.
 
 * API: Classes or Functions
   * Functions as in scipy.optimize (minimize, root) is better, since it is coherent with API
+  * Discussed above in API
 
 * API: Functions as input / output or x / y values?
   * Functions as input is the first priority
