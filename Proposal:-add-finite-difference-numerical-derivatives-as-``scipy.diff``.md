@@ -186,43 +186,105 @@ Examples:
 http://docs.scipy.org/doc/scipy-dev/reference/generated/scipy.integrate.quad.html
 http://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html
 
-#####approx_fprime
-    arguments:   f  : callable function
+The classes as in [nd_cstep.py](https://github.com/pbrod/numdifftools/blob/master/numdifftools/nd_cstep.py) can be
 
-                  x : ndarray values at which the derivative needs to be calculated
+     Derivative()
+       def __init__(f, h=None, method=’central’, full_output=False)
+       def __call__(self, x, *args, **kwds)
 
-                  method : str method to be used to approximate the derivative - 'central', 'forward', 'backward', 'complex', 'richardson'
+     Gradient():
+       def __init__(f, h=None, method=’central’, full_output=False)
+       def __call__(self, x, *args, **kwds)
 
-                  n : Integer from 1 to 4 (Default 1) defining derivative order.
+     Jacobian():
+       def __init__(f, h=None, method=’central’, full_output=False)
+       def __call__(self, x, *args, **kwds)
+ 
+     Hessian():
+       def __init__(f, h=None, method=’central’, full_output=False)
+       def __call__(self, x, *args, **kwds)
 
-                  order : Integer from 1 to 4 (Default 2) defining order of basic method used. For 'central' methods, it must be from the set [2,4].
+The classes in [core.py](https://github.com/pbrod/numdifftools/blob/master/numdifftools/core.py) have to be refactored into the following class structure, where the additional options like vectorization and convergence need to be removed to be made uniform with the rest of API structure.
 
-                  args : tuple arguments for the function f
+     NDerivative():
+       def __init__(f, n=1, h=None, method=’central’, full_output=False, **options)
+       def __call__(self, x, *args, **kwds)
 
-                  kwargs : dict Keyword arguments for function `f`.
+Where options could be
 
-                  epsabs : float or int optional Absolute error tolerance.
+       Options = dict(order=2, Romberg_terms=2)
 
-                  epsrel : float or int, optional Relative error tolerance.
+arguments
 
-                  disp : bool Set to True to print error messages.
+     f  : callable function
 
-     return :  res : DiffResult
+     x : ndarray values at which the derivative needs to be calculated
+
+     method : str method to be used to approximate the derivative - 'central', 'forward', 'backward', 'complex', 'richardson'
+
+     n : Integer from 1 to 4 (Default 1) defining derivative order.
+
+     order : Integer from 1 to 4 (Default 2) defining order of basic method used. For 'central' methods, it must be from the set [2,4].
+  
+     Romberg_terms : number of terms used in Romberg extrapolation
+
+     args : tuple arguments for the function f
+
+     kwrds : dict Keyword arguments for function `f`.
+
+     full_output : bool Set to True to print error messages.
+
+return 
+
+     res : DiffResult
 
      The differentiation result represented as a DiffResult object. Important attributes are:
 
          x: ndarray solution array,
 
-              success : bool a flag indicating if the derivative was calculated successfully
+         success : bool a flag indicating if the derivative was calculated successfully
 
-              message : str which describes the cause of the error, if occurred
+         message : str which describes the cause of the error, if occurred
 
-              nfev : int number of function evaluations
+         number_of_func_eval : int number of function evaluations
 
-              abserr_round  : float absolute value of the roundoff error, if applicable
+         abserr  : abserr_round + abserr_truncate : float absolute value of the roundoff and truncation errors, if applicable
 
-              abserr_truncate : float absolute value of the truncation error, if applicable
+####TODO
+* whether the ``h=None`` default would mean best step-size found using by around ![equation](http://i.imgur.com/N9SK08f.png) where s depends on the method and derivative order or ``[StepGenerator](https://github.com/pbrod/numdifftools/blob/master/numdifftools/nd_cstep.py#L128)``, based on  epsilon algorithm by wynn.
+* Whether the *args and **kwds should be in ``__init__`` or ``__call__``, the preference by Perk was for it being in __call__ makes these object compatible with ``scipy.optimize.minimize(fun, x0, args=(), method=None, jac=None, hess=None,…..)`` where the args are passed both to the function and jac/hess if they are supplied.
+* Are the input arguments for the __init__ sufficient ?
+* What should we compute and return for full_output=True, are the present output terms in DiffResult sufficient ?
+* Make and organize a pool of univariate scalar functions with known derivatives up to 4 which can be used for testing/performance purposes.
+ * https://github.com/b45ch1/algopy/blob/master/algopy/nthderiv/nthderiv.py
+ * https://github.com/b45ch1/algopy/blob/master/algopy/tests/test_nthderiv.py
+* Make and organize a pool of  functions with known gradient/Jacobian/hessian which can be used for testing/performance purposes. (Maybe something can be taken from statsmodels)
+ * https://github.com/statsmodels/statsmodels/blob/master/statsmodels/tools/tests/test_numdiff.py
 
+#### Classes v/s Functions
+
+Thanks to @Per Brodtkorb for this reasoning
+
+The class interface better than the functional one because you can pass the resulting object as function to other methods/functions and these functions/methods do not need to know what it does behind the scenes or what options are used. This simple use case is exemplified here:
+
+    g = lambda x: 1./x
+    dg = Derivative(g, **options)
+    my_plot(dg)
+    my_plot(g)
+
+In order to do this with a functional interface one could wrap it like this:
+
+    dg2  = lambda x: fprime(g, x, **options)
+    my_plot(dg2)
+
+
+If you like the one-liner that the function gives, you could call the Derivate class like this
+   
+    Derivate(g, **options)(x)
+
+Which is very similar to the functional way:
+
+    fprime(g, x, **options)
 
 ###Proposed methods for ``scipy.diff``
 
@@ -302,3 +364,5 @@ This sub-section will be removed soon.
 * Using Complex Variables to Estimate Derivatives of Real Functions, William Squire and George Trapp [link](http://www.jstor.org/stable/2653003)
 
 * Richardson Extrapolation and Romberg Integration [link](http://www.eng.utah.edu/~cs6210/lecture24.pdf)
+
+* NONLINEAR SEQUENCE TRANSFORMATIONS FOR THE ACCELERATION OF CONVERGENCE AND THE SUMMATION OF DIVERGENT SERIES [link](arxiv.org/pdf/math/0306302v1.pdf)
