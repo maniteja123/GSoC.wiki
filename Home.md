@@ -8,7 +8,7 @@
  
  **University** : Birla Institute of Technology and Sciences Pilani, Hyderabad
  
- **Current Year** : Sophomore (Third year)
+ **Current Year** : Junior (Third year)
  
  **Expected Graduation** : May 2016
  
