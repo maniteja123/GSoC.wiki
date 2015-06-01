@@ -53,6 +53,13 @@ There are suitable methods implemented in
 
 we feel that moving those and adding extra ones to ``scipy.diff`` would benefit Scipy itself (they could be used e.g. in ``scipy.stats`` or ``scipy.optimize``) as well as the scientific Python community (avoid everyone rolling their own).
 
+###Use cases
+
+For scipy there are perhaps two major use cases:
+
+* A user needs a high-quality derivative of a numerical function for error analysis or other work. This may be expensive to compute but needs to be accurate.
+
+* A user needs a fast, reliable derivative for use in some numerical method (for example optimization). This cannot be too expensive as it is evaluated repeatedly, but, depending on the method, high numerical accuracy is not essential.
 
 ###Notation
 
