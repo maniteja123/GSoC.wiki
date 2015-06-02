@@ -36,7 +36,7 @@
 I am Maniteja, a third year computer science undergraduate currently in third year. The relevant coursework that I have done are linear algebra, probability and statistics, differential equations, computer graphics, machine learning, information retrieval and data mining. I have basic knowledge in image and signal processing.
 
 ###Experience
-####completed Projects
+####Completed Projects
 1. RESTful API for Django in Python
 Created an API in Python for implementing Information Security Management Registration. Based on Python Django framework, RESTful API, PostgreSQL backend database and Apache servers
 Repository link: https://github.com/maniteja123/isms
@@ -75,7 +75,7 @@ probabilistic retrieval models in python.
 
 ##Project Proposal
  
-Please have a look at it [here]()
+Please have a look at it [here](https://github.com/scipy/scipy/wiki/Proposal:-add-finite-difference-numerical-derivatives-as-scipy.diff)
 
 ##Project Timeline
 
